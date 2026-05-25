@@ -125,13 +125,18 @@ resource "aws_launch_template" "backend" {
 
     docker pull ${var.docker_image}
     docker run -d \
-      --name backend \
-      --restart unless-stopped \
-      -p 8080:8080 \
-      -e MONGODB_URI="${var.mongodb_uri}" \
-      -e REDIS_URL="${var.redis_url}" \
-      -e PORT=8080 \
-      ${var.docker_image}
+     --name backend \
+     --restart unless-stopped \
+     -p 8080:8080 \
+     -e MONGO_URI="${var.mongodb_uri}" \
+     -e DB_NAME="starttech" \
+     -e JWT_SECRET_KEY="supersecretkey123" \
+     -e REDIS_ADDR="${var.redis_url}" \
+     -e REDIS_PASSWORD="" \
+     -e PORT=8080 \
+     -e ENABLE_CACHE=true \
+     -e ALLOWED_ORIGINS="https://${var.cloudfront_domain},http://localhost:5173" \
+     ${var.docker_image}
 
     /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
       -a start
