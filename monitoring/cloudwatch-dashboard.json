@@ -1,0 +1,32 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "properties": {
+        "title": "Backend CPU Utilization",
+        "metrics": [["AWS/EC2", "CPUUtilization"]],
+        "period": 300,
+        "stat": "Average",
+        "view": "timeSeries"
+      }
+    },
+    {
+      "type": "metric",
+      "properties": {
+        "title": "ALB Request Count",
+        "metrics": [["AWS/ApplicationELB", "RequestCount"]],
+        "period": 300,
+        "stat": "Sum"
+      }
+    },
+    {
+      "type": "metric",
+      "properties": {
+        "title": "Redis CPU",
+        "metrics": [["AWS/ElastiCache", "CPUUtilization"]],
+        "period": 300,
+        "stat": "Average"
+      }
+    }
+  ]
+}

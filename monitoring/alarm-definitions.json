@@ -1,0 +1,22 @@
+{
+  "alarms": [
+    {
+      "name": "high-cpu",
+      "metric": "CPUUtilization",
+      "threshold": 70,
+      "action": "scale-up"
+    },
+    {
+      "name": "low-cpu",
+      "metric": "CPUUtilization",
+      "threshold": 20,
+      "action": "scale-down"
+    },
+    {
+      "name": "high-error-rate",
+      "metric": "HTTPCode_Target_5XX_Count",
+      "threshold": 10,
+      "action": "notify"
+    }
+  ]
+}

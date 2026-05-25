@@ -1,0 +1,16 @@
+# Error rate query
+fields @timestamp, @message
+| filter @message like /ERROR/
+| stats count(*) as errorCount by bin(5m)
+| sort @timestamp desc
+
+# Request latency query
+fields @timestamp, @message
+| filter @message like /request/
+| stats avg(latency) as avgLatency by bin(5m)
+
+# Top endpoints query
+fields @timestamp, @message, endpoint
+| stats count(*) as hits by endpoint
+| sort hits desc
+| limit 10

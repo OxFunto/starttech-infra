@@ -1,0 +1,7 @@
+aws_region   = "us-east-1"
+project_name = "starttech"
+environment  = "prod2"
+your_ip      = "102.88.54.140/32"
+key_name     = "starttech_key"
+docker_image = "notfunn/starttech-backend:latest"
+mongodb_uri  = "mongodb+srv://notfunn_db_user:<OJPXjazETdUaOTES>@starttech.yisgr3d.mongodb.net/?appName=starttech"
