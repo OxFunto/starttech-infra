@@ -4,3 +4,5 @@ terraform.tfstate.backup
 terraform.tfvars
 *.tfvars
 .terraform.lock.hcl
+*.pem
+.DS_Store
