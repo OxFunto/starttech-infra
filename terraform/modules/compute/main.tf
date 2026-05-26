@@ -123,20 +123,23 @@ resource "aws_launch_template" "backend" {
     systemctl enable docker
     usermod -aG docker ec2-user
 
+    mkdir -p /app
+    echo 'PORT=8080' > /app/.env
+    echo 'MONGO_URI=${var.mongodb_uri}' >> /app/.env
+    echo 'DB_NAME=starttech' >> /app/.env
+    echo 'JWT_SECRET_KEY=supersecretkey123' >> /app/.env
+    echo 'REDIS_ADDR=${var.redis_url}' >> /app/.env
+    echo 'REDIS_PASSWORD=' >> /app/.env
+    echo 'ENABLE_CACHE=true' >> /app/.env
+    echo 'ALLOWED_ORIGINS=https://${var.cloudfront_domain},http://localhost:5173' >> /app/.env
+
     docker pull ${var.docker_image}
     docker run -d \
-     --name backend \
-     --restart unless-stopped \
-     -p 8080:8080 \
-     -e MONGO_URI="${var.mongodb_uri}" \
-     -e DB_NAME="starttech" \
-     -e JWT_SECRET_KEY="supersecretkey123" \
-     -e REDIS_ADDR="${var.redis_url}" \
-     -e REDIS_PASSWORD="" \
-     -e PORT=8080 \
-     -e ENABLE_CACHE=true \
-     -e ALLOWED_ORIGINS="https://${var.cloudfront_domain},http://localhost:5173" \
-     ${var.docker_image}
+      --name backend \
+      --restart unless-stopped \
+      -p 8080:8080 \
+      -v /app/.env:/app/.env \
+      ${var.docker_image}
 
     /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
       -a start
@@ -166,7 +169,7 @@ resource "aws_lb_target_group" "backend" {
   vpc_id   = var.vpc_id
 
   health_check {
-    path                = "/health"
+    path                = "/ping"
     healthy_threshold   = 2
     unhealthy_threshold = 3
     interval            = 30
